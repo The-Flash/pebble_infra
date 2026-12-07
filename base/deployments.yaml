@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: pebbles-data-service
+  name: pebbles-data-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pebbles-data-service
+  template:
+    metadata:
+      labels:
+        app: pebbles-data-service
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+      - image: pebbles:0.2.0
+        name: pebbles
+        ports:
+          - containerPort: 8000
+        volumeMounts:
+          - mountPath: /data
+            name: pebbles-data
+        env:
+          - name: API_KEY
+            valueFrom:
+              secretKeyRef:
+                name: pebble-secrets
+                key: API_KEY
+          - name: DATABASE_PATH
+            value: /data/pebbles.db
+        resources:
+          requests:
+            cpu: "100m"
+            memory: "100Mi"
+          limits:
+            cpu: "200m"
+            memory: "250Mi"
+        startupProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 2
+          failureThreshold: 30
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8000
+          periodSeconds: 5
+          failureThreshold: 3
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+          periodSeconds: 10
+          failureThreshold: 3
+      volumes:
+        - name: pebbles-data
+          persistentVolumeClaim:
+            claimName: pebbles
