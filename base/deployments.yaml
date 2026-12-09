@@ -9,6 +9,8 @@ spec:
   selector:
     matchLabels:
       app: pebbles-data-service
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:

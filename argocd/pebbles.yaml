@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: pebbles-black
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/The-Flash/pebble_infra.git
+    targetRevision: main
+    path: overlays/black
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: pebbles-black
