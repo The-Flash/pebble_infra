@@ -11,4 +11,7 @@ spec:
     path: overlays/black
   destination:
     server: https://kubernetes.default.svc
-    namespace: pebbles-black
+    namespace: default
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
