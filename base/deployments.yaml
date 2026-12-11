@@ -18,7 +18,7 @@ spec:
     spec:
       terminationGracePeriodSeconds: 30
       imagePullSecrets:
-        - name: ghcr-pull-secret
+        - name: ghcr-pull-request
       containers:
       - image: ghcr.io/the-flash/pebbles:0.1.0
         name: pebbles
