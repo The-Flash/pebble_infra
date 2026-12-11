@@ -8,6 +8,18 @@ Render the configuration:
 kubectl kustomize overlays/black
 ```
 
+## Access the API
+
+The `pebbles` ClusterIP Service routes HTTP traffic on port 80 to ready application Pods on port 8000. Within the `default` namespace, the API is available at `http://pebbles`; from another namespace, use `http://pebbles.default.svc.cluster.local`.
+
+For local access, forward the Service port:
+
+```sh
+kubectl -n default port-forward service/pebbles 8000:80
+```
+
+Open <http://localhost:8000/docs> for Swagger UI or <http://localhost:8000/health> for the health check. Enter your API key using **Authorize** to call the notes endpoints. The Service is internal to the cluster; port forwarding makes it accessible on your local machine.
+
 ## API key Secret
 
 The Deployment reads `API_KEY` from the `pebble-secrets` Kubernetes Secret. Create the Secret in the same namespace as the Deployment before deploying. With your chosen key exported as `API_KEY`:
